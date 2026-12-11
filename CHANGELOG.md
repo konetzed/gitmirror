@@ -4,6 +4,8 @@ All notable changes to gitmirror are listed here, newest first. Versions follow 
 
 ## [Unreleased]
 
+- The image is built on Python 3.15 (Dependabot bump; the test suite passes on 3.15.3), applies pending Debian security updates when it is built, and no longer assumes a Python version when removing pip.
+
 - Docs: refreshed the README screenshots (header with version badge, Account and Log out) and added the Admin and Account pages.
 
 ## [0.1.1] - 2026-10-24
