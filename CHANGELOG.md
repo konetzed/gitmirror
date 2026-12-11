@@ -4,9 +4,21 @@ All notable changes to gitmirror are listed here, newest first. Versions follow 
 
 ## [Unreleased]
 
-- The image is built on Python 3.15 (Dependabot bump; the test suite passes on 3.15.3), applies pending Debian security updates when it is built, and no longer assumes a Python version when removing pip.
+## [0.1.2] - 2026-12-11
 
-- Docs: refreshed the README screenshots (header with version badge, Account and Log out) and added the Admin and Account pages.
+A maintenance release: a newer Python under the hood, a security fix in the image, and fresh screenshots. The app itself behaves exactly as in 0.1.1, and there is nothing to do when upgrading.
+
+### Changed
+
+- **Python 3.15 in the image** (was 3.13). The whole test suite passes on 3.15.3.
+- The image applies pending Debian security updates when it is built, which clears the `shadow-utils` finding (CVE-2026-135901) that the new base image brought in. The code-scanning page is back to zero open alerts.
+- Removing pip from the image no longer assumes a Python version.
+- Build tooling bumped by Dependabot: `docker/login-action` 4.8.0 and `github/codeql-action` 4.39.5.
+- README screenshots refreshed, with the version badge, Account and Log out in the header, and new Admin and Account pages.
+
+### Upgrading
+
+- Docker and TrueNAS: change the image tag to `0.1.2`, or stop and start a `latest` + `pull_policy: always` app. The header badge should then say "v0.1.2 · up to date". The data format is unchanged.
 
 ## [0.1.1] - 2026-10-24
 
@@ -127,7 +139,8 @@ First public release.
 - Light, dark, sepia, OLED and high-contrast themes with a colorblind-safe palette.
 - Docker image for amd64 and arm64 on `ghcr.io/konetzed/gitmirror`, a ready-made TrueNAS SCALE YAML, and GPL-3.0-or-later licensing.
 
-[Unreleased]: https://github.com/konetzed/gitmirror/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/konetzed/gitmirror/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/konetzed/gitmirror/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/konetzed/gitmirror/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/konetzed/gitmirror/compare/v0.0.3-beta...v0.1.0
 [0.0.3-beta]: https://github.com/konetzed/gitmirror/compare/v0.0.2-beta...v0.0.3-beta
